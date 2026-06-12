@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # --- CONTENEDOR DE LA BASE DE DATOS (MARIADB) ---
+  db_universidad:
+    image: mariadb:10.11
+    container_name: mariadb-universidad-container
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    env_file:
+      - .env
+    environment:
+      MARIADB_ROOT_PASSWORD: ${PASSWORD_DB}
+      MARIADB_DATABASE: ${NAME_DB}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    # 👇 ESTO LE ENSEÑA A DOCKER A COMPROBAR SI LA BASE DE DATOS YA RESPONDE:
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+
+  # --- CONTENEDOR DE LA API (FASTAPI) ---
+  api_universidad:
+    build: .
+    container_name: fastapi-universidad-container
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db_universidad:
+        condition: service_healthy  # 👈 Ahora la API esperará pacientemente a que el test de arriba dé "OK"
+
+volumes:
+  mariadb_data:

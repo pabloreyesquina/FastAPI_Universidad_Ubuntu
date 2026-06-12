@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búsqueda Avanzada de Alumnos - Sistema Académico</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/98.css') }}">
+    <style>
+        body {
+            background-color: #008080; /* El mismo fondo verde azulado de la página principal */
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .escritorio {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .espaciado-bloque {
+            margin-bottom: 15px;
+        }
+
+        .flex-ejercicios {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tarjeta-ejercicio {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .enlace-id {
+            color: #000080;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .enlace-id:hover {
+            text-underline-position: under;
+            text-decoration: underline;
+        }
+        
+        .formulario-interno {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="escritorio">
+
+        <div class="window espaciado-bloque">
+            <div class="window-body" style="padding: 2px; margin: 0;">
+                <ul class="tree-view" style="display: flex; gap: 15px; list-style: none; padding: 4px 10px; margin: 0; align-items: center;">
+                    <li><strong>Archivo</strong></li>
+                    <li><strong>Editar</strong></li>
+                    <li><a href="/" style="color: black; text-decoration: none;"><strong>Volver a Inicio</strong></a></li>
+                    
+                    <li style="margin-left: auto;">
+                        <button onclick="window.location.href='/'" style="font-family: Tahoma; font-size: 11px; padding: 2px 8px; cursor: pointer; font-weight: bold;">
+                            💾 Ir a Registro Principal
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="window espaciado-bloque">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Búsqueda Avanzada - Criterios de Filtrado SQL (Ejercicios 1, 2 y 3)
+                </div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize"></button>
+                    <button aria-label="Maximize"></button>
+                    <button aria-label="Close" onclick="window.location.href='/'"></button>
+                </div>
+            </div>
+
+            <div class="window-body">
+                <p style="margin-top: 0; font-size: 13px;">
+                    Selecciona uno de los criterios desarrollados para enviar parámetros <code style="background: #e0e0e0; padding: 2px 4px;">GET</code> a FastAPI y realizar consultas condicionales en MariaDB.
+                </p>
+
+                <div class="flex-ejercicios">
+
+                    <div class="window tarjeta-ejercicio">
+                        <div class="title-bar" style="background: #808080;">
+                            <div class="title-bar-text">Ejercicio 1: Estado de Beca</div>
+                        </div>
+                        <div class="window-body">
+                            <form action="/buscar_alumnos" method="GET" class="formulario-interno">
+                                <div>
+                                    <p style="margin-top: 0;">Selecciona el tipo de alumnado:</p>
+                                    <div class="field-row">
+                                        <input id="beca-si" type="radio" name="becado" value="1" checked>
+                                        <label for="beca-si">Alumnos becados</label>
+                                    </div>
+                                    <div class="field-row" style="margin-top: 5px;">
+                                        <input id="beca-no" type="radio" name="becado" value="0">
+                                        <label for="beca-no">Alumnos sin beca</label>
+                                    </div>
+                                </div>
+                                <div style="text-align: right; margin-top: 15px;">
+                                    <button type="submit" style="font-weight: bold;">Filtrar BD</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="window tarjeta-ejercicio">
+                        <div class="title-bar" style="background: #808080;">
+                            <div class="title-bar-text">Ejercicio 2: Inicial Apellido</div>
+                        </div>
+                        <div class="window-body">
+                            <form action="/buscar_alumnos" method="GET" class="formulario-interno">
+                                <div>
+                                    <p style="margin-top: 0;"><label for="input-letra">Introduce la primera letra del primer apellido:</label></p>
+                                    <input id="input-letra" type="text" name="letra" maxlength="1" placeholder="Ej. G" style="width: 50px; text-transform: uppercase;" required>
+                                </div>
+                                <div style="text-align: right; margin-top: 15px;">
+                                    <button type="submit" style="font-weight: bold;">Buscar Letra</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="window tarjeta-ejercicio">
+                        <div class="title-bar" style="background: #808080;">
+                            <div class="title-bar-text">Ejercicio 3: Segmentación Edad</div>
+                        </div>
+                        <div class="window-body">
+                            <form action="/buscar_alumnos" method="GET" class="formulario-interno">
+                                <div>
+                                    <p style="margin-top: 0;">Filtrar alumnos por rango de edad crítico:</p>
+                                    <div class="field-row">
+                                        <input id="edad-25" type="radio" name="edad_criterio" value="mayores_25" checked>
+                                        <label for="edad-25">Mayores de 25 años</label>
+                                    </div>
+                                </div>
+                                <div style="text-align: right; margin-top: 28px;">
+                                    <button type="submit" style="font-weight: bold;">Calcular y Filtrar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="window">
+            <div class="title-bar" style="background: linear-gradient(90deg, #000080, #1084d0);">
+                <div class="title-bar-text">
+                    Resultados del Criterio: {% if criterio %}{{ criterio }}{% else %}Ninguno seleccionado{% endif %}
+                </div>
+            </div>
+            <div class="window-body">
+                
+                {% if lista_alumnos is not none %}
+                    <div class="sunken-panel" style="overflow-x: auto; background: white;">
+                        <table class="interactive" style="width: 100%; text-align: left; border-collapse: collapse;">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>NIF</th>
+                                    <th>Nombre Completo</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for alu in lista_alumnos %}
+                                <tr>
+                                    <td>
+                                        <a class="enlace-id" href="/alumnos/{{ alu.id }}">
+                                            🔍 {{ alu.id }}
+                                        </a>
+                                    </td>
+                                    <td>{{ alu.codigoPostal if alu.codigoPostal else (alu.nif if alu.nif else alu.NIF) }}</td>
+                                    <td>{{ alu.nombre }} {{ alu.apellido1 }}</td>
+                                    <td>{{ alu.email }}</td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: gray; font-style: italic; padding: 10px;">
+                                        Ningún alumno cumple con el criterio seleccionado.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="status-bar" style="margin-top: 10px;">
+                        <p class="status-bar-field">Resultados encontrados: {{ lista_alumnos|length }}</p>
+                        <p class="status-bar-field">Filtro: Activo</p>
+                    </div>
+
+                {% else %}
+                    <div style="text-align: center; padding: 30px; color: #555;" class="sunken-panel">
+                        <p style="font-weight: bold; margin: 0;">Esperando selección de parámetros...</p>
+                        <p style="margin: 5px 0 0 0; font-size: 12px;">Elige un criterio en las tarjetas superiores para interrogar al backend.</p>
+                    </div>
+                {% endif %}
+                
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

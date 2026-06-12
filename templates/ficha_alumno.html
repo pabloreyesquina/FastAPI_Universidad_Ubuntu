@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades de {{ alumno.nombre }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/98.css') }}">
+    <style>
+        body {
+            background-color: #008080; 
+            padding: 50px;
+            font-family: Arial, sans-serif;
+        }
+        .ventana-propiedades {
+            width: 350px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="ventana-propiedades">
+    <div class="window">
+        <div class="title-bar">
+            <div class="title-bar-text">Propiedades del Sistema - ID: {{ alumno.id }}</div>
+            <div class="title-bar-controls">
+                <button aria-label="Close" onclick="window.location.href='/'"></button>
+            </div>
+        </div>
+
+        <div class="window-body">
+            <p style="margin-top: 0;"><strong>Detalles del Expediente Académico:</strong></p>
+            
+            <div class="sunken-panel" style="background: white; padding: 15px; margin-bottom: 15px;">
+                <p style="margin: 5px 0;"><strong>ID Interno:</strong> {{ alumno.id }}</p>
+                <hr>
+                <p style="margin: 5px 0;"><strong>NIF / DNI:</strong> {{ alumno.nif if alumno.nif else alumno.NIF }}</p>
+                <p style="margin: 5px 0;"><strong>Nombre:</strong> {{ alumno.nombre }}</p>
+                <p style="margin: 5px 0;"><strong>Apellidos:</strong> {{ alumno.apellido1 }} {% if alumno.apellido2 %}{{ alumno.apellido2 }}{% endif %}</p>
+                <p style="margin: 5px 0;"><strong>Email:</strong> {{ alumno.email }}</p>
+            </div>
+
+            <div style="text-align: right;">
+                <button onclick="window.location.href='/'" style="min-width: 80px; font-weight: bold;">
+                    Aceptar
+                </button>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <p class="status-bar-field">Registro de solo lectura</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

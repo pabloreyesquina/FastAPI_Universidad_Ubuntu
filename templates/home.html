@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Sistema de Gestión</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/98.css') }}">
+    <style>
+        body {
+            background-color: #008080; 
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .escritorio {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .espaciado-bloque {
+            margin-bottom: 15px;
+        }
+
+        .flex-inputs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .campo-formulario {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .enlace-id {
+            color: #000080;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .enlace-id:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="escritorio">
+
+        <div class="window espaciado-bloque">
+            <div class="window-body" style="padding: 2px; margin: 0;">
+                <ul class="tree-view" style="display: flex; gap: 15px; list-style: none; padding: 4px 10px; margin: 0; align-items: center;">
+                    <li><strong>Archivo</strong></li>
+                    <li><strong>Editar</strong></li>
+                    <li><strong>Alumnos</strong></li>
+                    <li><strong>Base de Datos</strong></li>
+                    
+                    <li style="margin-left: 20px;">
+                        <a href="/buscar_alumnos" style="text-decoration: none;">
+                            <button style="font-family: Tahoma; font-size: 11px; padding: 2px 8px; cursor: pointer; font-weight: bold;">
+                                🔍 Secciones de Búsqueda (Ejercicios)
+                            </button>
+                        </a>
+                    </li>
+                    
+                    <li style="margin-left: auto; color: blue;">SISTEMA ACTIVO</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="window espaciado-bloque">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Colegio Mayor - {{ name }} (Servidor Local)
+                </div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize"></button>
+                    <button aria-label="Maximize"></button>
+                    <button aria-label="Close"></button>
+                </div>
+            </div>
+
+            <div class="window-body">
+                <p style="font-size: 14px;">Bienvenido al sistema de gestión académica de <strong>{{ name }}</strong>.
+                    Utiliza los formularios inferiores para interactuar con la base de datos MySQL.</p>
+
+                <menu role="tablist" style="margin-bottom: 0; padding-left: 10px;">
+                    <li role="tab" aria-selected="true"><a href="#form_registro_alumno">Registro de Alumnos</a></li>
+                    <li role="tab"><a href="#cursos">Asignaturas (Inactivo)</a></li>
+                    <li role="tab"><a href="#config">Configuración</a></li>
+                </menu>
+
+                <div class="window" role="tabpanel" style="border-top: none; padding: 15px;">
+                    <h3>Añadir Nuevo Alumno</h3>
+
+                    <form id="form_registro_alumno">
+                        <div class="flex-inputs">
+                            <div class="campo-formulario">
+                                <label for="input-nif">NIF / DNI:</label>
+                                <input type="text" id="input-nif" name="nif" placeholder="12345678X" required />
+                            </div>
+                            <div class="campo-formulario">
+                                <label for="input-nombre">Nombre:</label>
+                                <input type="text" id="input-nombre" name="nombre" placeholder="Ej. Pablo" required />
+                            </div>
+                        </div>
+
+                        <div class="flex-inputs">
+                            <div class="campo-formulario">
+                                <label for="input-apellido">Primer Apellido:</label>
+                                <input type="text" id="input-apellido" name="apellido1" placeholder="Ej. Álvarez" required />
+                            </div>
+                            <div class="campo-formulario">
+                                <label for="input-apellido2">Segundo Apellido:</label>
+                                <input type="text" id="input-apellido2" name="apellido2" placeholder="(Opcional)" />
+                            </div>
+                            <div class="campo-formulario">
+                                <label for="input-email">Correo Electrónico:</label>
+                                <input type="email" id="input-email" name="email" placeholder="ejemplo@facultad.com" required />
+                            </div>
+                        </div>
+
+                        <div class="flex-inputs">
+                            <div class="campo-formulario">
+                                <label for="input-fecha">Fecha de Nacimiento:</label>
+                                <input type="date" id="input-fecha" name="fechaNacimiento" required />
+                            </div>
+                            <div class="campo-formulario" style="flex: 2;">
+                                <label for="input-direccion">Dirección:</label>
+                                <input type="text" id="input-direccion" name="direccion" placeholder="Calle, Número, Piso" required />
+                            </div>
+                        </div>
+
+                        <div class="flex-inputs">
+                            <div class="campo-formulario">
+                                <label for="input-cp">Código Postal:</label>
+                                <input type="text" id="input-cp" name="cp" placeholder="50001" required />
+                            </div>
+                            <div class="campo-formulario">
+                                <label for="input-municipio">Municipio:</label>
+                                <input type="text" id="input-municipio" name="municipio" placeholder="Zaragoza" required />
+                            </div>
+                            <div class="campo-formulario">
+                                <label for="input-provincia">Provincia:</label>
+                                <input type="text" id="input-provincia" name="provincia" placeholder="Zaragoza" required />
+                            </div>
+                        </div>
+
+                        <div style="text-align: right; margin-top: 15px;">
+                            <button type="reset" style="margin-right: 5px;">Limpiar Campos</button>
+                            <button type="submit" style="font-weight: bold;">Guardar en BD</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">Database_Viewer - Tabla: Alumno</div>
+            </div>
+            <div class="window-body">
+                <p>Registros actuales detectados en el sistema (Haz clic en el ID para inspeccionar):</p>
+
+                <div class="sunken-panel" style="overflow-x: auto; background: white;">
+                    <table class="interactive" style="width: 100%; text-align: left; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>NIF</th>
+                                <th>Nombre Completo</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for alu in lista_alumnos %}
+                            <tr>
+                                <td>
+                                    <a class="enlace-id" href="/alumnos/{{ alu.id }}">
+                                        🔍 {{ alu.id }}
+                                    </a>
+                                </td>
+                                <td>{{ alu.nif if alu.nif else alu.NIF }}</td>
+                                <td>{{ alu.nombre }} {{ alu.apellido1 }}</td>
+                                <td>{{ alu.email }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: gray; font-style: italic; padding: 10px;">
+                                    No hay alumnos registrados en la base de datos.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="status-bar" style="margin-top: 10px;">
+                    <p class="status-bar-field">Filas devueltas: {{ lista_alumnos|length }}</p>
+                    <p class="status-bar-field">Conexión: OK (MariaDB)</p>
+                    <p class="status-bar-field">Memoria: Estable</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="alerta-retro-exito" class="window" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; z-index: 1000; box-shadow: 3px 3px 10px rgba(0,0,0,0.4);">
+        <div class="title-bar">
+            <div class="title-bar-text">Mensaje del Sistema</div>
+            <div class="title-bar-controls"><button aria-label="Close" onclick="cerrarAlerta('alerta-retro-exito', true)"></button></div>
+        </div>
+        <div class="window-body" style="text-align: center; padding: 15px;">
+            <p id="texto-exito">¡Operación realizada con éxito!</p>
+            <button style="width: 60px; font-weight: bold; margin-top: 10px;" onclick="cerrarAlerta('alerta-retro-exito', true)">Aceptar</button>
+        </div>
+    </div>
+
+    <div id="alerta-retro-error" class="window" style="background: #d4d0c8; display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 350px; z-index: 1000; box-shadow: 3px 3px 10px rgba(0,0,0,0.4);">
+        <div class="title-bar" style="background: linear-gradient(90deg, #800000, #ff6666);">
+            <div class="title-bar-text">Error crítico de la Base de Datos</div>
+            <div class="title-bar-controls"><button aria-label="Close" onclick="cerrarAlerta('alerta-retro-error', false)"></button></div>
+        </div>
+        <div class="window-body" style="padding: 15px; text-align: center;">
+            <p id="texto-error" style="text-align: left; white-space: pre-line; max-height: 150px; overflow-y: auto;" class="sunken-panel"></p>
+            <button style="width: 60px; margin-top: 10px;" onclick="cerrarAlerta('alerta-retro-error', false)">Aceptar</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', path='js/alumnos.js') }}"></script>
+</body>
+
+</html>
